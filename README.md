@@ -144,6 +144,29 @@ Call `Set Country` before `Identify User`, so the country is sent from the first
 Refiner.setCountry(country = "US")
 ```
 
+### Set Color Scheme
+
+By default (`RefinerColorScheme.AUTO`), surveys follow your app's light or dark appearance. That is the device setting, unless your app overrides it. Use `Set Color Scheme` to force a scheme, for example when your app has its own theme switch.
+
+| Value | Behaviour |
+|---|---|
+| `RefinerColorScheme.AUTO` | Follows the app's light/dark appearance (default) |
+| `RefinerColorScheme.LIGHT` | Always uses the light colors |
+| `RefinerColorScheme.DARK` | Always uses the dark colors |
+
+You can call `Set Color Scheme` at any time, also before initialization. A survey that is already open switches to the new scheme right away. The setting is not saved between app launches, so call it again on every launch, for example where you initialize Refiner.
+
+Dark mode colors are part of your survey design and are set in the Branding settings of a theme or survey. Surveys without dark mode colors are always shown with their light colors.
+
+```kotlin
+import io.refiner.RefinerColorScheme
+
+Refiner.setColorScheme(RefinerColorScheme.DARK)
+
+// or with a string: "auto", "light" or "dark"
+Refiner.setColorScheme("dark")
+```
+
 ### Set User
 
 The `Set User` method acts as an alternative to the `Identify User` method described above. 
